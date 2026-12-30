@@ -5,13 +5,12 @@ class Solution:
         for i in range(k):
             total += nums[i]
         max_total = total
-        left = 0
-        right = k
+        idx = k
         # sliding
-        while right < len(nums):
-            total = total - nums[left] + nums[right]
+        while idx < len(nums):
+            total = total - nums[idx - k] + nums[idx]
             if total > max_total:
-                max_total = total 
-            left += 1
-            right += 1
-        return max_total/k
+                max_total = total
+            idx += 1
+        return max_total / k
+
