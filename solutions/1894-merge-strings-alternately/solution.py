@@ -1,15 +1,10 @@
 class Solution:
     def mergeAlternately(self, word1: str, word2: str) -> str:
-        l1 = len(word1)
-        l2 = len(word2)
-        shorter = min(l1, l2)
-        longer = max(l1, l2)
-        res = ""
-        for i in range(shorter):
-            res += (word1[i] + word2[i])
-        if longer > shorter:
-            if longer == l1:
-                res += word1[shorter:]
-            else:
-                res += word2[shorter:]
-        return res
+        common = min(len(word1), len(word2))
+        chars = []
+        for i in range(common):
+            chars.append(word1[i])
+            chars.append(word2[i])
+        chars.append(word1[common:])
+        chars.append(word2[common:])
+        return ''.join(chars)
