@@ -3,7 +3,8 @@ name: Sync Leetcode
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 8,16 * * 2,4,6"
+    - cron: "0 8,17 * * 2,4,6"
+      timezone: "Asia/Bangkok"
 
 jobs:
   build:
